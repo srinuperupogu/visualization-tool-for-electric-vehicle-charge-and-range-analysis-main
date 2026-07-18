@@ -1,0 +1,306 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero-section hero-visual text-white overflow-hidden">
+  <div class="hero-shape shape-1"></div>
+  <div class="hero-shape shape-2"></div>
+  <div class="hero-shape shape-3"></div>
+  <div class="container py-6 py-lg-7">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6" data-aos="fade-right">
+        <span class="eyebrow">Electric Vehicle Analytics</span>
+        <h1 class="display-5 fw-bold">A premium EV analytics experience for charge, range, and fleet intelligence.</h1>
+        <p class="lead">Explore embedded Tableau dashboards, interactive charts, and narrative storytelling built on Bootstrap and Flask.</p>
+        <div class="typed-wrapper mt-4">
+          <span id="typedText" class="typed-text"></span>
+        </div>
+        <div class="hero-buttons mt-4 d-flex flex-column flex-sm-row gap-3">
+          <a class="btn btn-primary btn-lg" href="{{ url_for('main.dashboard') }}">Open Dashboard</a>
+          <a class="btn btn-outline-light btn-lg" href="{{ url_for('main.story') }}">View Story</a>
+        </div>
+        <div class="scroll-indicator mt-5 d-flex align-items-center gap-2 text-muted">
+          <span>Scroll for insights</span>
+          <span class="icon"><i class="bi bi-arrow-down-short"></i></span>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="hero-card glass-card p-5">
+          <div class="hero-figure mx-auto mb-4">
+            <img src="{{ url_for('static', filename='img/hero-img.svg') }}" alt="EV illustration" class="img-fluid" />
+          </div>
+          <div class="d-flex flex-wrap gap-3 justify-content-center hero-stats">
+            <div class="stat-pill">
+              <span>120+</span>
+              <small>EV Models</small>
+            </div>
+            <div class="stat-pill">
+              <span>450+</span>
+              <small>Charging Stations</small>
+            </div>
+            <div class="stat-pill">
+              <span>35</span>
+              <small>Brands</small>
+            </div>
+            <div class="stat-pill">
+              <span>15</span>
+              <small>States</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-section py-6">
+  <div class="container">
+    <div class="row g-4 text-center">
+      <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+        <div class="stat-card p-4 shadow-lg">
+          <h3 class="stat-counter" data-value="120">0</h3>
+          <p>EV Models</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+        <div class="stat-card p-4 shadow-lg">
+          <h3 class="stat-counter" data-value="450">0</h3>
+          <p>Charging Stations</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+        <div class="stat-card p-4 shadow-lg">
+          <h3 class="stat-counter" data-value="35">0</h3>
+          <p>Brands</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+        <div class="stat-card p-4 shadow-lg">
+          <h3 class="stat-counter" data-value="15">0</h3>
+          <p>States</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="analytics-section py-6">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-7" data-aos="fade-right">
+        <div class="glass-card p-4 shadow-xl">
+          <div class="d-flex align-items-center justify-content-between mb-4">
+            <div>
+              <span class="eyebrow text-uppercase">Interactive charts</span>
+              <h2 class="h3 mb-2">Battery, sales, and range comparison</h2>
+            </div>
+            <span class="badge bg-primary-soft text-primary">Chart.js</span>
+          </div>
+          <div class="chart-wrapper" style="min-height:360px;">
+            <canvas id="evAnalyticsChart" height="320"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5" data-aos="fade-left">
+        <div class="glass-card p-5 shadow-xl">
+          <h3>EV metrics at a glance</h3>
+          <p class="text-muted">Visualize battery performance, pricing curves, and charging coverage across the portfolio.</p>
+          <ul class="feature-list mt-4">
+            <li>Battery range vs price trends.</li>
+            <li>Sales momentum and growth.</li>
+            <li>Charging station availability.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features-section py-6 bg-glow">
+  <div class="container">
+    <div class="section-header mb-5" data-aos="fade-up">
+      <span class="eyebrow">Features</span>
+      <h2>Modern analytics features</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="feature-card p-4 shadow-lg">
+          <div class="d-flex align-items-center mb-3 gap-3">
+            <span class="icon bg-primary text-white rounded-3 p-3"><i class="bi bi-bar-chart-line-fill"></i></span>
+            <h5 class="mb-0">Live metrics</h5>
+          </div>
+          <p>Interactive dashboards reveal EV trends instantly.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="feature-card p-4 shadow-lg">
+          <div class="d-flex align-items-center mb-3 gap-3">
+            <span class="icon bg-secondary text-white rounded-3 p-3"><i class="bi bi-phone-fill"></i></span>
+            <h5 class="mb-0">Responsive design</h5>
+          </div>
+          <p>Premium layout optimized for desktop, tablet, and mobile.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+        <div class="feature-card p-4 shadow-lg">
+          <div class="d-flex align-items-center mb-3 gap-3">
+            <span class="icon bg-info text-white rounded-3 p-3"><i class="bi bi-lightning-fill"></i></span>
+            <h5 class="mb-0">Smart storytelling</h5>
+          </div>
+          <p>Combine charts, narrative previews, and embedded stories.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="preview-section py-6">
+  <div class="container">
+    <div class="row g-4 align-items-stretch">
+      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="preview-panel shadow-xl h-100">
+          <span class="eyebrow">Dashboard Preview</span>
+          <h3>Responsive Tableau Dashboard</h3>
+          <p class="text-muted">Open the embedded dashboard to analyze EV charging, range, and station performance.</p>
+          <a class="btn btn-primary" href="{{ url_for('main.dashboard') }}">Open Dashboard</a>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="preview-panel shadow-xl h-100">
+          <span class="eyebrow">Story Preview</span>
+          <h3>Interactive story flow</h3>
+          <p class="text-muted">Explore a narrative view of EV adoption and charging ecosystem insights.</p>
+          <a class="btn btn-outline-light" href="{{ url_for('main.story') }}">View Story</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stack-section py-6 bg-glow">
+  <div class="container">
+    <div class="section-header mb-5" data-aos="fade-up">
+      <span class="eyebrow">Technology Stack</span>
+      <h2>Built with modern analytics tools</h2>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-sm-6 col-md-4" data-aos="fade-up" data-aos-delay="100"><div class="stack-pill">Python</div></div>
+      <div class="col-sm-6 col-md-4" data-aos="fade-up" data-aos-delay="200"><div class="stack-pill">Flask</div></div>
+      <div class="col-sm-6 col-md-4" data-aos="fade-up" data-aos-delay="300"><div class="stack-pill">MySQL</div></div>
+      <div class="col-sm-6 col-md-4" data-aos="fade-up" data-aos-delay="400"><div class="stack-pill">Tableau</div></div>
+      <div class="col-sm-6 col-md-4" data-aos="fade-up" data-aos-delay="500"><div class="stack-pill">Bootstrap</div></div>
+      <div class="col-sm-6 col-md-4" data-aos="fade-up" data-aos-delay="600"><div class="stack-pill">AOS</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="timeline-section py-6">
+  <div class="container">
+    <div class="section-header mb-5" data-aos="fade-up">
+      <span class="eyebrow">Workflow Timeline</span>
+      <h2>From dataset to user experience</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
+        <div class="timeline-card shadow-lg h-100">
+          <h5>Dataset</h5>
+          <p class="text-muted">Collect and structure raw EV data.</p>
+        </div>
+      </div>
+      <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
+        <div class="timeline-card shadow-lg h-100">
+          <h5>MySQL</h5>
+          <p class="text-muted">Load data into a scalable analytics schema.</p>
+        </div>
+      </div>
+      <div class="col-md-3" data-aos="fade-up" data-aos-delay="300">
+        <div class="timeline-card shadow-lg h-100">
+          <h5>SQL</h5>
+          <p class="text-muted">Build queries for range and station insights.</p>
+        </div>
+      </div>
+      <div class="col-md-3" data-aos="fade-up" data-aos-delay="400">
+        <div class="timeline-card shadow-lg h-100">
+          <h5>Cleaning</h5>
+          <p class="text-muted">Prepare data for accurate visuals.</p>
+        </div>
+      </div>
+      <div class="col-md-3" data-aos="fade-up" data-aos-delay="500">
+        <div class="timeline-card shadow-lg h-100">
+          <h5>Tableau</h5>
+          <p class="text-muted">Design dashboards and storyboards.</p>
+        </div>
+      </div>
+      <div class="col-md-3" data-aos="fade-up" data-aos-delay="600">
+        <div class="timeline-card shadow-lg h-100">
+          <h5>Dashboard</h5>
+          <p class="text-muted">Embed analysis into the site.</p>
+        </div>
+      </div>
+      <div class="col-md-3" data-aos="fade-up" data-aos-delay="700">
+        <div class="timeline-card shadow-lg h-100">
+          <h5>Story</h5>
+          <p class="text-muted">Present narrative insights to users.</p>
+        </div>
+      </div>
+      <div class="col-md-3" data-aos="fade-up" data-aos-delay="800">
+        <div class="timeline-card shadow-lg h-100">
+          <h5>User</h5>
+          <p class="text-muted">Deliver a polished analytics experience.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="team-section py-6 bg-glow">
+  <div class="container">
+    <div class="section-header mb-5" data-aos="fade-up">
+      <span class="eyebrow">Team</span>
+      <h2>Who built the experience</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="team-card shadow-lg text-center p-4 h-100">
+          <div class="avatar bg-primary text-white mb-3">S</div>
+          <h5>Student Lead</h5>
+          <p class="text-muted">Frontend design, Flask pages, and UX polishing.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="team-card shadow-lg text-center p-4 h-100">
+          <div class="avatar bg-success text-white mb-3">D</div>
+          <h5>Data Analyst</h5>
+          <p class="text-muted">Dataset preparation, SQL modeling, and analytics validation.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+        <div class="team-card shadow-lg text-center p-4 h-100">
+          <div class="avatar bg-info text-white mb-3">T</div>
+          <h5>Story Designer</h5>
+          <p class="text-muted">Tableau storytelling and visual narrative flow.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-preview-section py-6">
+  <div class="container">
+    <div class="row align-items-center gy-4">
+      <div class="col-lg-7" data-aos="fade-right">
+        <div class="glass-card p-5 shadow-xl">
+          <span class="eyebrow">Contact</span>
+          <h3>Ready to share your EV analytics vision?</h3>
+          <p class="text-muted">Reach out through the contact page for support, feedback, or deployment guidance.</p>
+          <a class="btn btn-primary" href="{{ url_for('main.contact') }}">Contact Us</a>
+        </div>
+      </div>
+      <div class="col-lg-5" data-aos="fade-left">
+        <div class="glass-card p-5 shadow-xl">
+          <span class="eyebrow">Stay connected</span>
+          <p class="text-muted">This frontend is crafted to deliver a polished, modern EV analytics experience.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-section page-dashboard py-6">
+  <div class="container">
+    <div class="row align-items-center justify-content-between mb-5 gy-4">
+      <div class="col-lg-7" data-aos="fade-right">
+        <span class="eyebrow">Dashboard</span>
+        <h2>Interactive EV Analytics Dashboard</h2>
+        <p class="text-muted">Embedded Tableau dashboard with responsive layout, action controls, and quick filter guidance for power users.</p>
+      </div>
+      <div class="col-lg-5 text-lg-end" data-aos="fade-left">
+        <div class="embed-actions justify-content-lg-end d-flex flex-wrap gap-3">
+          <button class="btn btn-outline-light refresh-embed" type="button" data-target="dashboardFrame"><i class="bi bi-arrow-clockwise"></i> Refresh</button>
+          <button class="btn btn-primary fullscreen-embed" type="button" data-target="dashboardFrame"><i class="bi bi-arrows-fullscreen"></i> Fullscreen</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-xl-8" data-aos="fade-up" data-aos-delay="100">
+        <div class="embed-shell shadow-xl">
+          <div class="embed-info p-4 d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3">
+            <div>
+              <strong>Source</strong>
+              <p class="mb-0 text-muted">Tableau Public embedded dashboard for EV charge and range analysis.</p>
+            </div>
+            <div class="text-muted">Lazy loading iframe with spinner support.</div>
+          </div>
+          <div class="tableau-container" id="tableauDashboardContainer">
+            <iframe id="dashboardFrame" class="embed-frame" loading="lazy" src="{{ tableau_url }}" title="EV Analytics Dashboard" frameborder="0" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-xl-4">
+        <div class="glass-card p-4 shadow-xl">
+          <h5>Dashboard snapshot</h5>
+          <p class="text-muted">Use filters to explore range, charging station coverage, and model efficiency across the EV dataset.</p>
+          <div class="stack-grid">
+            <span class="stack-pill">Charge</span>
+            <span class="stack-pill">Range</span>
+            <span class="stack-pill">Brand</span>
+            <span class="stack-pill">Stations</span>
+          </div>
+        </div>
+        <div class="glass-card p-4 shadow-xl mt-4">
+          <h5>Filter guide</h5>
+          <ul class="feature-list mt-3">
+            <li>Choose regions to compare station density.</li>
+            <li>Filter EV brands for range and price breakdowns.</li>
+            <li>Adjust battery and efficiency panels to uncover gaps.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-section contact-hero py-6">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-5" data-aos="fade-right">
+        <span class="eyebrow">Get in touch</span>
+        <h1 class="display-5 fw-bold">Questions, feedback, or collaboration?</h1>
+        <p class="lead text-muted">Use the contact form to connect about the EV analytics dashboard, data sources, or deployment guidance.</p>
+        <div class="contact-panels mt-4">
+          <div class="glass-card p-4 shadow-lg mb-3">
+            <div class="d-flex align-items-center gap-3">
+              <div class="icon-wrap bg-primary text-white"><i class="bi bi-envelope-fill"></i></div>
+              <div>
+                <h6>Email</h6>
+                <p class="mb-0 text-muted">support@evanalytics.local</p>
+              </div>
+            </div>
+          </div>
+          <div class="glass-card p-4 shadow-lg mb-3">
+            <div class="d-flex align-items-center gap-3">
+              <div class="icon-wrap bg-success text-white"><i class="bi bi-github"></i></div>
+              <div>
+                <h6>GitHub</h6>
+                <p class="mb-0 text-muted">github.com/evanalytics</p>
+              </div>
+            </div>
+          </div>
+          <div class="glass-card p-4 shadow-lg">
+            <div class="d-flex align-items-center gap-3">
+              <div class="icon-wrap bg-info text-white"><i class="bi bi-geo-alt-fill"></i></div>
+              <div>
+                <h6>Location</h6>
+                <p class="mb-0 text-muted">Academic project environment</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7" data-aos="fade-left">
+        <div class="glass-card p-5 shadow-xl contact-form-card">
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              <div class="mb-4">
+                {% for category, message in messages %}
+                  <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+              </div>
+            {% endif %}
+          {% endwith %}
+          <form method="post" action="{{ url_for('main.contact') }}">
+            <div class="row g-4">
+              <div class="col-md-6">
+                <label class="form-label" for="name">Full name</label>
+                <input class="form-control form-control-lg" id="name" name="name" type="text" placeholder="Your name" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="email">Email address</label>
+                <input class="form-control form-control-lg" id="email" name="email" type="email" placeholder="name@example.com" required />
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="message">Message</label>
+                <textarea class="form-control form-control-lg" id="message" name="message" rows="6" placeholder="How can we help?" required></textarea>
+              </div>
+              <div class="col-12 text-end">
+                <button class="btn btn-primary btn-lg" type="submit">Send message</button>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="map-placeholder mt-4 shadow-xl" data-aos="fade-up" data-aos-delay="200">
+          <div class="icon bg-primary text-white"><i class="bi bi-map-fill"></i></div>
+          <p class="mb-0">Map placeholder for future location integration.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
